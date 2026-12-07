@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Her Special Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#eaa6bb;--cream:#fbe9ee;--mute:#cdb0c0;--glass:rgba(24,14,28,.6)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;color:var(--cream);font:600 18px 'Cormorant Garamond',serif;background:radial-gradient(ellipse at 50% 30%,#7a4a5f,transparent 70%),linear-gradient(165deg,#2b1a33,#52335a 60%,#6b4058)}
+h1,h2{font-family:'Playfair Display',serif;font-style:italic;font-weight:800;line-height:1.15;text-shadow:0 0 22px rgba(234,166,187,.35)}
+h1{font-size:clamp(2.2rem,9vw,3.4rem)}h2{font-size:clamp(1.7rem,7vw,2.4rem)}
+.rm{font-style:normal;font-size:clamp(2.6rem,11vw,4.2rem)}
+.lab{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}
+.sub{color:var(--mute);font-style:italic;font-size:.95rem}
+.sc{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:calc(24px + env(safe-area-inset-top,0px)) 22px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s;overflow-y:auto}
+.sc.on{opacity:1;visibility:visible}
+.btn{font:inherit;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);background:rgba(255,255,255,.07);border:1px solid rgba(251,233,238,.45);border-radius:999px;padding:11px 24px;cursor:pointer;backdrop-filter:blur(6px);transition:background .3s}
+.btn:hover,.btn:focus-visible{background:rgba(234,166,187,.28);outline:none}
+.glass{background:var(--glass);border:1px solid rgba(255,255,255,.14);border-radius:16px;backdrop-filter:blur(8px)}
+#sky,#sky i{position:fixed;inset:0;z-index:0;pointer-events:none}
+#sky i{inset:auto;background:#fff;border-radius:50%;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.cd{display:flex;gap:10px}.cd div{width:72px;padding:12px 0;border-radius:12px}
+.cd b{display:block;font:800 1.9rem 'Playfair Display',serif}.cd small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petals i{position:absolute;top:-20px;width:9px;height:12px;background:var(--rose);border-radius:60% 0 60% 0;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(420deg)}}
+.songs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px}
+.songs .btn{letter-spacing:.06em;text-transform:none;font-size:.9rem;padding:8px 16px}
+.songs .btn.sel{background:rgba(234,166,187,.4);border-color:var(--rose)}
+.gift{font-size:4.2rem;background:none;border:0;cursor:pointer;filter:drop-shadow(0 0 22px rgba(234,166,187,.7));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) scale(1.04)}}
+.bk{position:absolute;color:var(--rose);filter:blur(7px);opacity:.28;animation:bob 6s ease-in-out infinite;pointer-events:none}
+.pol{background:#fff;padding:6px 6px 24px;box-shadow:0 8px 22px rgba(0,0,0,.4);color:#3b2a33;font-size:.7rem;position:relative;transition:transform .4s}
+.pol div{width:100%;aspect-ratio:1;background:linear-gradient(150deg,#b26a8d,#f1b9c9);display:flex;align-items:center;justify-content:center;font-size:1.8rem;overflow:hidden}
+.pol img{width:100%;height:100%;object-fit:cover}.pol span{position:absolute;bottom:4px;left:0;right:0}
+.cor{position:absolute;width:clamp(72px,18vw,104px);z-index:1}
+.wall{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:640px}
+.wall .pol{width:clamp(96px,26vw,140px);cursor:pointer}.wall .pol.big{transform:scale(1.9) rotate(0)!important;z-index:5}
+.card{width:min(460px,100%);max-height:50vh;overflow-y:auto;padding:22px;text-align:left;white-space:pre-line;line-height:1.7;font-size:1.02rem}
+.cur::after{content:'|';margin-left:2px;animation:tw 1s steps(2) infinite}
+.vid{position:relative;width:min(340px,88vw);aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;color:var(--mute);font-size:.9rem}
+#vp{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;border:0;background:rgba(234,166,187,.9);color:#3a1530;font-size:1.2rem;cursor:pointer}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));display:flex;gap:10px;align-items:center;font-size:.75rem}
+.bar .tr{flex:1;height:4px;background:rgba(255,255,255,.3);border-radius:2px;cursor:pointer}.bar .tr i{display:block;height:100%;width:0;background:var(--rose);border-radius:2px}
+#mus{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;display:none;padding:7px 14px;font-size:.65rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.sc{transition:none}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<button class="btn" id="mus">♪ Musik</button>
+
+<section class="sc on" id="s1">
+  <div class="petals" id="petals"></div>
+  <div class="lab">✦ Menghitung hari ✦</div>
+  <h1>Her Special Day<br><span style="font-size:.7em">is Coming</span></h1>
+  <div class="sub">Sesuatu yang indah sedang menunggumu 💗</div>
+  <div class="cd"><div class="glass"><b id="d">00</b><small>Hari</small></div><div class="glass"><b id="h">00</b><small>Jam</small></div><div class="glass"><b id="m">00</b><small>Menit</small></div><div class="glass"><b id="s">00</b><small>Detik</small></div></div>
+  <button class="btn" data-go="s2">✦ Open her gift ✦</button>
+</section>
+
+<section class="sc" id="s2">
+  <div class="lab">✦ Ada sesuatu untukmu ✦</div>
+  <h2>Pilih Lagu Kita</h2>
+  <div class="songs" id="songs"></div>
+  <button class="gift" id="gift" aria-label="Buka kado">🎁</button>
+  <div class="sub" id="hint">Pilih satu lagu dulu, lalu ketuk kadonya ✦</div>
+</section>
+
+<section class="sc" id="s3">
+  <div id="bk"></div><div id="cor"></div>
+  <div class="lab" style="position:relative;z-index:2">✦ A love letter for you ✦</div>
+  <h1 class="rm" style="position:relative;z-index:2;font-style:normal">Your<br>Special Day</h1>
+  <div class="sub" style="position:relative;z-index:2">Created with love, just for you</div>
+  <button class="btn" style="position:relative;z-index:2" data-go="s4">✦ Open letter ✦</button>
+</section>
+
+<section class="sc" id="s4">
+  <h2>Happy Birthday</h2>
+  <div class="card glass cur" id="letter"></div>
+  <button class="btn" id="b4" data-go="s5" style="visibility:hidden">✦ Our memories ✦</button>
+</section>
+
+<section class="sc" id="s5">
+  <div class="lab">✦ Our memories ✦</div>
+  <div class="wall" id="wall"></div>
+  <div class="sub">ketuk foto untuk memperbesar</div>
+  <button class="btn" data-go="s6">✦ A moment for you ✦</button>
+</section>
+
+<section class="sc" id="s6">
+  <h2>A Moment For You</h2>
+  <div class="lab">✦ a special video message ✦</div>
+  <div class="vid"><video id="vid" playsinline preload="metadata"></video><div class="ph" id="vph">Video belum diisi. Isi VIDEO_SRC di bagian CONFIG.</div>
+    <button id="vp" aria-label="Putar">▶</button>
+    <div class="bar"><span id="vt">0:00</span><div class="tr" id="tr"><i id="fill"></i></div></div></div>
+  <button class="btn" data-go="s7">✦ Birthday wishes ✦</button>
+</section>
+
+<section class="sc" id="s7">
+  <h2>Birthday Wishes</h2>
+  <div class="card glass cur" id="wishes"></div>
+  <button class="btn" id="b7" data-go="s8" style="visibility:hidden">✦ One last surprise ✦</button>
+</section>
+
+<section class="sc" id="s8">
+  <h1 class="rm cur" id="fin" style="font-style:normal;min-height:1.2em"></h1>
+  <div class="sub" id="cl" style="max-width:340px;white-space:pre-line"></div>
+  <button class="btn" id="replay" style="visibility:hidden">↺ Replay story</button>
+</section>
+
+<audio id="bgm" preload="auto"></audio>
+
+<script>
+/* ================= CONFIG: ubah bagian ini saja ================= */
+const TARGET = "2026-12-25T00:00:00+08:00";  // tanggal & jam ulang tahun (WITA)
+const NAMA = "Sayangku Tercinta";
+// start = detik mulai lagu (part yang diinginkan); src = file mp3 di folder assets/
+const SONGS = [
+  {title:"I've Always Loved You", src:"assets/lagu1.mp3", start:0},
+  {title:"Hannah Montana", src:"assets/lagu2.mp3", start:0},
+  {title:"One Only — Pamungkas", src:"assets/lagu3.mp3", start:0},
+  {title:"Can't Help Falling in Love With You", src:"assets/lagu4.mp3", start:0},
+  {title:"Besok Kita Pergi Makan", src:"assets/lagu5.mp3", start:0} // mulai dari "hadiah tak seberapa dariku"
+];
+const PHOTOS = [ // {src:"assets/foto1.jpg", cap:"Pertama kali kita..."} ; kosong = placeholder
+  {src:"",cap:"foto 1"},{src:"",cap:"foto 2"},{src:"",cap:"foto 3"},{src:"",cap:"foto 4"},{src:"",cap:"foto 5"},{src:"",cap:"foto 6"}
+];
+const VIDEO_SRC = ""; // contoh: "assets/film.mp4"
+const LETTER = `HAPPY BIRTHDAY ${NAMA.toUpperCase()} 💗
+
+Selamat ulang tahun ya! Hari ini hari yang spesial banget karena hari ini adalah hari lahir orang yang paling berarti di hidupku.
+
+Terima kasih sudah selalu ada, sabar, dan jadi tempat pulangku.
+
+I love you, always.`;
+const WISHES = `Happy Birthday, my love ❤️
+
+Semoga kamu selalu sehat, bahagia, dan semua impianmu tercapai di bab baru hidupmu ini. Semoga hari-harimu penuh tawa dan hatimu selalu tenang.
+
+Terima kasih sudah menjadi bagian dari hidupku.`;
+const FINAL = "With All My Love";
+const CLOSING = "Terima kasih sudah menjadi bagian dari hidupku.\nSemoga hadiah kecil ini bisa membuat hari spesialmu makin indah.";
+/* =============================================================== */
+
+const $ = s => document.querySelector(s), bgm = $('#bgm'), vid = $('#vid');
+const rnd = (a,b) => a + Math.random()*(b-a);
+let cur = 's1', pick = -1, done = {};
+
+// Langit berbintang, kelopak, hati bokeh
+for(let i=0;i<70;i++){const e=document.createElement('i');e.style.cssText=`left:${rnd(0,100)}%;top:${rnd(0,100)}%;width:${rnd(1,3)}px;height:${rnd(1,3)}px;animation-delay:${rnd(0,3)}s;opacity:${rnd(.3,.9)}`;$('#sky').appendChild(e)}
+for(let i=0;i<14;i++){const e=document.createElement('i');e.style.cssText=`left:${rnd(0,100)}%;animation-duration:${rnd(8,15)}s;animation-delay:${-rnd(0,12)}s`;$('#petals').appendChild(e)}
+for(let i=0;i<12;i++){const e=document.createElement('span');e.className='bk';e.textContent='♥';e.style.cssText=`left:${rnd(0,95)}%;top:${rnd(0,90)}%;font-size:${rnd(60,150)}px;animation-delay:${-rnd(0,5)}s`;$('#bk').appendChild(e)}
+
+// Polaroid
+function pol(p, rot){const d=document.createElement('div');d.className='pol';d.style.transform=`rotate(${rot}deg)`;d.dataset.r=rot;
+  const i=document.createElement('div');if(p.src){const m=new Image();m.src=p.src;m.alt=p.cap||'';i.appendChild(m)}else i.textContent='💗';
+  d.appendChild(i);if(p.cap){const s=document.createElement('span');s.textContent=p.cap;d.appendChild(s)}return d}
+[['left:3%;top:6%',-8],['left:4%;bottom:8%',6],['right:3%;top:8%',7],['right:4%;bottom:7%',-6]].forEach((c,i)=>{const e=pol(PHOTOS[i%PHOTOS.length],c[1]);e.classList.add('cor');e.style.cssText+=';'+c[0];$('#cor').appendChild(e)});
+PHOTOS.forEach((p,i)=>{const e=pol(p,(i%2?1:-1)*(2+(i%4)*1.5));e.onclick=()=>{const b=e.classList.toggle('big');document.querySelectorAll('.wall .pol').forEach(x=>{if(x!==e)x.classList.remove('big')})};$('#wall').appendChild(e)});
+
+// Hitung mundur
+function tick(){const t=Math.max(0,new Date(TARGET)-new Date()),v={d:Math.floor(t/864e5),h:Math.floor(t/36e5)%24,m:Math.floor(t/6e4)%60,s:Math.floor(t/1e3)%60};for(const k in v)$('#'+k).textContent=String(v[k]).padStart(2,'0')}
+tick();setInterval(tick,1000);
+
+// Mesin tik
+function type(el,txt,sp,cb){el.textContent='';let i=0;el.classList.add('cur');(function f(){el.textContent=txt.slice(0,++i);el.scrollTop=el.scrollHeight;if(i<txt.length)setTimeout(f,sp);else{el.classList.remove('cur');cb&&cb()}})()}
+
+// Pindah layar
+function go(id){
+  $('#'+cur).classList.remove('on');$('#'+id).classList.add('on');cur=id;
+  if(!vid.paused)pv();
+  if(id==='s4'&&!done.s4){done.s4=1;setTimeout(()=>type($('#letter'),LETTER,35,()=>$('#b4').style.visibility='visible'),700)}
+  if(id==='s7'&&!done.s7){done.s7=1;setTimeout(()=>type($('#wishes'),WISHES,35,()=>$('#b7').style.visibility='visible'),700)}
+  if(id==='s8'&&!done.s8){done.s8=1;setTimeout(()=>type($('#fin'),FINAL,90,()=>type($('#cl'),CLOSING,40,()=>$('#replay').style.visibility='visible')),700)}
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+
+// Jukebox
+SONGS.forEach((s,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=(i+1)+'. '+s.title;
+  b.onclick=()=>{pick=i;document.querySelectorAll('.songs .btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('#hint').textContent='Sekarang ketuk kadonya ✦'};$('#songs').appendChild(b)});
+function play(){const s=SONGS[pick];bgm.src=s.src;bgm.onloadedmetadata=()=>{bgm.currentTime=s.start||0};bgm.onended=()=>{bgm.currentTime=s.start||0;bgm.play().catch(()=>{})};bgm.play().catch(()=>{});$('#mus').style.display='block';$('#mus').textContent='♪ Musik'}
+$('#gift').onclick=()=>{if(pick<0){$('#hint').textContent='Pilih satu lagu dulu ya ✦';return}play();go('s3')};
+$('#mus').onclick=e=>{if(bgm.paused){bgm.play();e.target.textContent='♪ Musik'}else{bgm.pause();e.target.textContent='♪ Nyalakan'}};
+
+// Video
+const fm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+if(VIDEO_SRC){vid.src=VIDEO_SRC;$('#vph').hidden=true}
+function pv(){if(!VIDEO_SRC)return;if(vid.paused){vid.play();bgm.pause();$('#vp').style.display='none'}else{vid.pause();$('#vp').style.display='block';if(pick>=0&&$('#mus').textContent==='♪ Musik')bgm.play().catch(()=>{})}}
+$('#vp').onclick=pv;vid.onclick=pv;
+vid.ontimeupdate=()=>{$('#vt').textContent=fm(vid.currentTime);$('#fill').style.width=(vid.currentTime/vid.duration*100||0)+'%'};
+vid.onended=()=>{$('#vp').style.display='block';if(pick>=0)bgm.play().catch(()=>{})};
+$('#tr').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(vid.duration)vid.currentTime=(e.clientX-r.left)/r.width*vid.duration};
+
+// Ulangi
+$('#replay').onclick=()=>{done={};['letter','wishes','fin','cl'].forEach(i=>$('#'+i).textContent='');$('#b4').style.visibility=$('#b7').style.visibility=$('#replay').style.visibility='hidden';if(pick>=0)bgm.currentTime=SONGS[pick].start||0;go('s1')};
+</script>
+</body>
+</html>
